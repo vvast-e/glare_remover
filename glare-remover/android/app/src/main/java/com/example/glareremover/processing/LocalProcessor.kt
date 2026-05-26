@@ -81,7 +81,7 @@ class LocalProcessor {
                 // --- Telea ТОЛЬКО на клиппированном ядре ---
                 val filled = if (Core.countNonZero(clippedCore) > 0) {
                     val tmp = Mat()
-                    Imgproc.inpaint(rgb, clippedCore, tmp, 5.0, Imgproc.INPAINT_TELEA)
+                    Photo.inpaint(rgb, clippedCore, tmp, 5.0, Photo.INPAINT_TELEA)
                     tmp
                 } else {
                     rgb.clone()
@@ -224,22 +224,21 @@ class LocalProcessor {
         val softChannels = listOf(soft, soft, soft)
         Core.merge(softChannels, soft3)
 
-        val srcMul = Mat()
-        Core.multiply(srcF, soft3, srcMul)
+        // out = dst + soft * (src - dst)  — избегает Scalar-Mat subtract (его нет в Java API)
+        val diff = Mat()
+        Core.subtract(srcF, dstF, diff)
 
-        val invSoft3 = Mat()
-        Core.subtract(Scalar(1.0, 1.0, 1.0), soft3, invSoft3)
-        val dstMul = Mat()
-        Core.multiply(dstF, invSoft3, dstMul)
+        val weighted = Mat()
+        Core.multiply(diff, soft3, weighted)
 
         val sum = Mat()
-        Core.add(srcMul, dstMul, sum)
+        Core.add(dstF, weighted, sum)
 
         val out = Mat()
         sum.convertTo(out, CvType.CV_8UC3)
 
-        soft.release(); soft3.release(); invSoft3.release()
-        srcF.release(); dstF.release(); srcMul.release(); dstMul.release(); sum.release()
+        soft.release(); soft3.release(); diff.release(); weighted.release()
+        srcF.release(); dstF.release(); sum.release()
         return out
     }
 
