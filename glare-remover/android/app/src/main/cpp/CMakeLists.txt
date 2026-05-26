@@ -7,14 +7,15 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # OpenCV Android — поставляется внутри Maven-артефакта org.opencv:opencv:4.9.0
 # при включённом android.buildFeatures.prefab=true.
-# Prefab-package называется "opencv" (lowercase), target — "opencv::opencv".
-find_package(opencv REQUIRED CONFIG)
+# AAR публикует один объединённый target — OpenCV::opencv_java4 (libopencv_java4.so),
+# в котором собраны core, imgproc, photo и прочие модули.
+find_package(OpenCV REQUIRED CONFIG)
 
 add_library(glare_native SHARED
         glare_native.cpp)
 
 target_link_libraries(glare_native
         PRIVATE
-        opencv::opencv
+        OpenCV::opencv_java4
         log
         android)
