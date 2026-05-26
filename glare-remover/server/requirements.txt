@@ -1,0 +1,12 @@
+fastapi==0.115.0
+uvicorn==0.30.0
+opencv-python==4.10.0.84
+numpy==1.26.4
+pillow==10.4.0
+python-multipart==0.0.9
+
+# AI модели (PyTorch + зависимости M2-Net)
+torch==2.2.0
+torchvision==0.17.0
+einops==0.8.1
+scikit-image==0.24.0

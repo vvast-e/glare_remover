@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Server data
+server/debug/
+server/models/*.onnx
+server/dhan_shr/model.pth
+server/dhan_shr/.git/
+server/dhan_shr/__pycache__/
+server/m2net/savedmodel/*.mdl
+server/m2net/.git/
+server/m2net/__pycache__/
+
+# Android build outputs
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+*.iml
+
+# Android assets that are downloaded separately
+android/app/src/main/assets/face_detection_short_range.tflite
+android/app/src/main/assets/*.tflite
+
+# IDE
+.vscode/
+*.swp
+
+# Heap dumps / OOM dumps from Android Studio
+*.hprof

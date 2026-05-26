@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+server/venv/
+server/.venv/
+server/debug/
+server/models/*.onnx
+server/models/*.tflite
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+android/local.properties
+android/.cxx/
+android/app/.cxx/
+*.iml
+
+# Outputs
+*.apk
+*.aab
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Native
+**/CMakeCache.txt
+**/CMakeFiles/
+
+# Project assets that need to be re-downloaded
+android/app/src/main/assets/*.tflite
+glare-remover/android/app/src/main/assets/*.tflite
+
+# Research clones (3rd-party inpainting models, not part of pipeline)
+glare-remover/server/dhan_shr/
+glare-remover/server/m2net/
+
