@@ -36,6 +36,16 @@
         android:padding="16dp"
         android:background="#99000000">
 
+        <!-- Тогл «Локально / Сервер» -->
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/switchLocalProcessing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Обработка локально (без сервера)"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="8dp" />
+
         <EditText
             android:id="@+id/etServerUrl"
             android:layout_width="match_parent"
@@ -52,7 +62,7 @@
             android:id="@+id/tvStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Сервер: не проверен"
+            android:text="Режим: локально"
             android:textColor="#FFCC00"
             android:layout_marginTop="8dp" />
 
