@@ -17,6 +17,9 @@ android/.idea/
 android/local.properties
 android/.cxx/
 android/app/.cxx/
+glare-remover/android/.cxx/
+glare-remover/android/app/.cxx/
+glare-remover/android/app/build/
 *.iml
 
 # Outputs

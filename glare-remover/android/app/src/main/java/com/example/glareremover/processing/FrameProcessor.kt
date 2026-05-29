@@ -25,10 +25,16 @@ data class ProcessingResult(
 
 class FrameProcessor(
     private val faceDetector: FaceDetectorHelper,
-    private val serverClient: ServerClient,
+    private var strategy: ProcessingStrategy,
     private val scope: CoroutineScope,
     private val onResult: (ProcessingResult) -> Unit,
 ) {
+    /** Сменить стратегию налету (тогл Локально/Сервер из MainActivity). */
+    fun setStrategy(newStrategy: ProcessingStrategy) {
+        strategy = newStrategy
+        invalidateCache()
+    }
+
     private val requestInFlight = AtomicBoolean(false)
 
     // Кэш последнего успешного ответа сервера (PNG-патч с alpha + позиция внутри ROI)
@@ -101,11 +107,11 @@ class FrameProcessor(
                     invalidateCache()
                 }
 
-                // Асинхронно отправить свежий запрос на сервер
+                // Асинхронно обработать через выбранную стратегию (локально / на сервере)
                 if (requestInFlight.compareAndSet(false, true)) {
                     val capturedRoiRect = roiRect
                     scope.launch(Dispatchers.IO) {
-                        val result = serverClient.processFrame(roi, mask)
+                        val result = strategy.process(roi, mask)
                         if (result != null) {
                             lastPatch = result
                             lastCleanRoiRect = capturedRoiRect
